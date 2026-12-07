@@ -55,3 +55,5 @@ for x in range(1,size-1):
         inners.remove(m[x][y])
         if(m[x][y] in ['1','2','3','2026']):
             print(f"{m[x][y]}: {x},{y}")
+
+# and solve by hand now :(
