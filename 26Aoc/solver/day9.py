@@ -29,8 +29,6 @@ for y,l in enumerate(inp):
         for d,v in enumerate(T[c]):
             setdir(x+1,y+1,d,v)
 
-
-
 queue = list()
 solvable = lambda x,y: (x,y) not in solved.keys() and (x,y) not in queue and \
     (len([a for a in m[x][y] if a == False])==2 or len([a for a in m[x][y] if a == True])==2)
@@ -39,6 +37,7 @@ for x in range(1,w+2):
     for y in range(1,h+2):
         if solvable(x,y):
             queue.append((x,y))
+
 T.pop('#')
 def solve(x,y):
     for trace,diag in T.items():
@@ -64,10 +63,7 @@ P = {
 
 print(sum([P[c]*((x-1)*1000+(y-1)+1) for (x,y),c in solved.items() if c in P.keys()]))
 
-
-
 # part 2
-
 
 tunnels = {}
 def process_tunnels(x,y,i):
@@ -97,7 +93,6 @@ def update_m(x,y):
         if ncoord in tunnels.keys() and ncoord not in solved and tunnels[ncoord] == id:
             setdir(x,y,d,False)
 
-
 id = 1
 while id != 2:
     change = False
@@ -110,7 +105,6 @@ while id != 2:
     for y in range(1,h+1):
         for x in range(1,w+1):
             update_m(x,y)
-        
         
 print(sum([P[c]*((x-1)*1000+(y-1)+1) for (x,y),c in solved.items() if c in P.keys()]))
 
