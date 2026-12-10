@@ -1,6 +1,9 @@
+from heapq import heappush, heappop
+
 inp = open('in/10.txt').readlines()
 
-mult = 1
+multp1 = 1
+multp2 = 1
 dirs = [(0,-1),(1,0),(0,1),(-1,0)] # U, R, D, L
 
 while inp:
@@ -17,15 +20,12 @@ while inp:
         for dx,dy in dirs:
             if m[y+dy][x+dx] != '#':
                 queue.append((x+dx,y+dy,dist+1))
-    #mult *= sum([p[(x,y)] for x,y in p.keys() if m[y][x] == '@'])
+    multp1 *= sum([p[(x,y)] for x,y in p.keys() if m[y][x] == '@'])
     states = {}
-    queue = [[0,0,[(x,y) for y,l in enumerate(m) for x,c in enumerate(l) if c == '@']]]
+    heap = [[0,0,tuple([(x,y) for y,l in enumerate(m) for x,c in enumerate(l) if c == '@'])]]
     T = tuple([(x,y) for y,l in enumerate(m) for x,c in enumerate(l) if c == 'S'])
-    print(T)
     while T not in states:
-        f,g,state = queue.pop(queue.index(min(queue,key= lambda q: q[0])))
-        #print(f,g,state)
-        state = tuple(state)
+        f,g,state = heappop(heap)
         if state in states.keys(): continue
         states[state] = g
         for dx,dy in dirs:
@@ -37,10 +37,9 @@ while inp:
                     newstates.append((x,y))
             newstates = tuple(newstates)
             if newstates == state: continue
-
             h = max([p[(x,y)] for x,y in newstates])
-            queue.append([h+1+g,g+1,newstates])
-    mult *= states[T]
-print(mult)
+            heappush(heap,[h+1+g,g+1,newstates])
+    multp2 *= states[T]
+print(multp1,multp2)
 
 
